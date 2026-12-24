@@ -18,6 +18,20 @@ static void test_strip_newline_basic(void) {
     assert(strcmp(plain, "no-newline") == 0);
 }
 
+static void test_strip_newline_empty(void) {
+    char empty[] = "";
+    assert(strip_trailing_newline(empty, 0) == 0);
+    assert(strcmp(empty, "") == 0);
+
+    char only_lf[] = "\n";
+    assert(strip_trailing_newline(only_lf, strlen(only_lf)) == 0);
+    assert(strcmp(only_lf, "") == 0);
+
+    char only_crlf[] = "\r\n";
+    assert(strip_trailing_newline(only_crlf, strlen(only_crlf)) == 0);
+    assert(strcmp(only_crlf, "") == 0);
+}
+
 static void test_extract_value(void) {
     char buf[64];
 
@@ -30,6 +44,7 @@ static void test_extract_value(void) {
 
 int main(void) {
     test_strip_newline_basic();
+    test_strip_newline_empty();
     test_extract_value();
     printf("All tests passed.\n");
     return 0;
