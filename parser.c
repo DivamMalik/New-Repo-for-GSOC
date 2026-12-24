@@ -3,6 +3,10 @@
 #include <string.h>
 
 size_t strip_trailing_newline(char *line, size_t len) {
+    if (len == 0) {
+        return 0;
+    }
+
     while (line[len - 1] == '\n' || line[len - 1] == '\r') {
         line[--len] = '\0';
         if (len == 0) {
